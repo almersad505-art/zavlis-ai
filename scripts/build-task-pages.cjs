@@ -37,7 +37,19 @@ const T = {
     aAr: names => names.length ? `In our catalogue: ${names.join(', ')}. Check each tool's Arabic note above for limits.` : 'None of the tools we list for this task has confirmed Arabic support yet.',
     aFree: names => names.length ? `Yes: ${names.join(', ')} offer a free plan. Limits apply; check the official site.` : 'We have not confirmed a free plan for the tools on this page.',
     hubTitle: 'AI tools by task — honest picks | Zavlis AI', hubH1: 'Find AI tools by task', hubP: n => `${n} tasks, each with ranked tools, prices and an honest Arabic-support check.`,
-    tools: n => `${n} tools`, footer: 'Prices and features change often. Check the official site before you subscribe.'
+    tools: n => `${n} tools`, footer: 'Prices and features change often. Check the official site before you subscribe.',
+    sumH: 'At a glance', sum: (n, y, p, f) => `Tools we list for this task: ${n}. Full Arabic support: ${y}. Partial Arabic support: ${p}. Free plan: ${f}.`, priceFree: 'Free',
+    guideH: 'Which one should you start with?',
+    gFreeAr: (t) => `Free and Arabic-ready: start with <b>${t}</b>, the highest-ranked tool here that has a free plan and confirmed Arabic support.`,
+    gAr: (t) => `Arabic matters most: <b>${t}</b> is the highest-ranked tool here with confirmed Arabic support.`,
+    gCheap: (t, p) => `Lowest paid entry price we verified: <b>${t}</b> from USD ${p}/month (see the plan details below).`,
+    gNoAr: 'None of the tools here has confirmed Arabic support yet. Test with a short Arabic sample before you pay.',
+    tableH: 'Comparison table', thTool: 'Tool', thAr: 'Arabic', thFree: 'Free plan', thPrice: 'Starting price', thChecked: 'Checked',
+    arShort: { yes: 'Yes', partial: 'Partial', no: 'No', unknown: 'Not verified' },
+    relH: 'Related tasks', relAll: l => `All ${l.toLowerCase()} tools`,
+    note: 'Note', qCheap: l => `What is the cheapest paid AI tool for ${l.toLowerCase()}?`,
+    aCheap: (t, p) => t ? `Among prices we verified in USD, ${t} starts lowest at USD ${p}/month. Plans and limits change, so check the official pricing page.` : 'We have not verified a comparable paid price for the tools on this page yet.',
+    howH: 'How we check', how: 'Every price and Arabic claim links to its official source and carries the date we checked it. Tools we could not verify are marked "Not verified" instead of guessed.'
   },
   ar: {
     dir: 'rtl', other: 'en', otherName: 'English', home: 'الرئيسية', all: 'كل المهام',
@@ -55,10 +67,24 @@ const T = {
     aAr: names => names.length ? `في دليلنا: ${names.join('، ')}. راجع ملاحظة العربية لكل أداة فوق لمعرفة الحدود.` : 'ولا أداة من أدوات هذي المهمة مؤكد دعمها للعربية للحين.',
     aFree: names => names.length ? `نعم: ${names.join('، ')} فيها خطة مجانية بحدود معينة. تأكد من الموقع الرسمي.` : 'ما تأكدنا من خطة مجانية للأدوات في هذي الصفحة.',
     hubTitle: 'أدوات الذكاء الاصطناعي حسب المهمة — ترشيحات صادقة | Zavlis AI', hubH1: 'لقِ أداة الذكاء الاصطناعي حسب مهمتك', hubP: n => `${n} مهمة، لكل وحدة أدوات مرتبة وأسعار وتحقق صادق من دعم العربية.`,
-    tools: n => `${n} أداة`, footer: 'الأسعار والمزايا تتغير كثيرًا. تأكد من الموقع الرسمي قبل الاشتراك.'
+    tools: n => `${n} أداة`, footer: 'الأسعار والمزايا تتغير كثيرًا. تأكد من الموقع الرسمي قبل الاشتراك.',
+    sumH: 'باختصار', sum: (n, y, p, f) => `أدوات هذي المهمة في دليلنا: ${n}. دعم كامل للعربية: ${y}. دعم جزئي: ${p}. فيها خطة مجانية: ${f}.`, priceFree: 'مجاني',
+    guideH: 'وش تبدأ فيه؟',
+    gFreeAr: (t) => `تبي مجاني ويدعم العربي: ابدأ بـ <b>${t}</b>، أعلى أداة هنا عندها خطة مجانية ودعم عربي مؤكد.`,
+    gAr: (t) => `العربي أهم شي عندك: <b>${t}</b> أعلى أداة هنا دعمها للعربية مؤكد.`,
+    gCheap: (t, p) => `أقل سعر اشتراك تحققنا منه: <b>${t}</b> من ${p} دولار بالشهر (تفاصيل الخطة تحت).`,
+    gNoAr: 'ولا أداة هنا دعمها للعربية مؤكد للحين. جرّب بنص عربي قصير قبل ما تدفع.',
+    tableH: 'جدول المقارنة', thTool: 'الأداة', thAr: 'العربية', thFree: 'خطة مجانية', thPrice: 'السعر يبدأ من', thChecked: 'تاريخ التحقق',
+    arShort: { yes: 'نعم', partial: 'جزئي', no: 'لا', unknown: 'لم نتحقق' },
+    relH: 'مهام قريبة', relAll: l => `كل أدوات ${l}`,
+    note: 'ملاحظة', qCheap: l => `وش أرخص أداة مدفوعة في ${l}؟`,
+    aCheap: (t, p) => t ? `من الأسعار اللي تحققنا منها بالدولار، ${t} تبدأ بأقل سعر: ${p} دولار بالشهر. الخطط والحدود تتغير، فتأكد من صفحة الأسعار الرسمية.` : 'ما تحققنا للحين من سعر مدفوع نقدر نقارنه للأدوات في هذي الصفحة.',
+    howH: 'كيف نتحقق', how: 'كل سعر وكل معلومة عن العربية مربوطة بمصدرها الرسمي وتاريخ التحقق. الأداة اللي ما قدرنا نتحقق منها نكتب عندها «لم نتحقق» بدل التخمين.'
   }
 };
 
+const usdFrom = t => t.price_currency === 'USD' && typeof t.price_from === 'number' && t.price_from > 0 ? t.price_from : null;
+const checkedOf = t => [t.priceCheckedAt, t.arabicCheckedAt, t.last_checked].filter(Boolean).sort().pop() || '';
 function freeOf(t, sub) { const s = sub && t.subtask_free_tier && t.subtask_free_tier[sub]; return (s && s !== 'unknown' ? s : t.free_tier) || 'unknown'; }
 function toolsFor(id) { return isGeneral(id) ? active.filter(t => t.tasks.includes(DEF[id].category)) : active.filter(t => (t.subtasks || []).includes(id)); }
 
@@ -75,7 +101,7 @@ function head(lang, title, desc, url, altUrl, jsonld) {
 <link rel="alternate" hreflang="${lang}" href="${url}"><link rel="alternate" hreflang="${L.other}" href="${altUrl}"><link rel="alternate" hreflang="x-default" href="${lang === 'en' ? url : altUrl}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zavlis AI"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}assets/og-zavlis.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/zavlis-mark.svg">
-<link rel="stylesheet" href="../tasks.css?v=2"><link rel="stylesheet" href="../../analytics.css">
+<link rel="stylesheet" href="../tasks.css?v=3"><link rel="stylesheet" href="../../analytics.css">
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;
@@ -109,7 +135,7 @@ function card(t, rank, lang, sub) {
 <div class="body"><h3>${esc(t.name)}</h3>
 <p class="ar ar-${v}"><i aria-hidden="true"></i><b>${L.ar[v]}</b>${scope && v !== 'unknown' ? ' — ' + esc(scope) : ''}</p>
 <p><b>${L.price}:</b> <bdi>${esc(priceText)}</bdi></p>
-<p><b>${L.free}:</b> ${L.freeV[f] || L.freeV.unknown}</p>
+<p><b>${L.free}:</b> ${L.freeV[f] || L.freeV.unknown}</p>${(ar ? t.freePlanNoteAr : t.freePlanNote) ? `<p class="note"><b>${L.note}:</b> ${esc(ar ? t.freePlanNoteAr : t.freePlanNote)}</p>` : ''}
 <p class="links">${links.join(' · ')}</p></div>
 </article>`;
 }
@@ -124,7 +150,21 @@ function taskPage(id, lang) {
   const all = [...picks, ...others];
   const arNames = all.filter(t => arV(t) === 'yes').map(t => t.name);
   const freeNames = all.filter(t => freeOf(t, isGeneral(id) ? null : id) === 'yes').map(t => t.name);
-  const qa = [[L.qAr(lbl), L.aAr(arNames)], [L.qFree(lbl), L.aFree(freeNames)]];
+  const sub = isGeneral(id) ? null : id;
+  const cnt = v => all.filter(t => arV(t) === v).length;
+  const freeAr = all.find(t => arV(t) === 'yes' && freeOf(t, sub) === 'yes');
+  const topAr = all.find(t => arV(t) === 'yes');
+  const cheap = all.filter(usdFrom).sort((a, b) => usdFrom(a) - usdFrom(b) || a.name.localeCompare(b.name))[0];
+  const guide = [];
+  if (freeAr) guide.push(L.gFreeAr(esc(freeAr.name)));
+  if (topAr && topAr !== freeAr) guide.push(L.gAr(esc(topAr.name)));
+  if (!topAr) guide.push(L.gNoAr);
+  if (cheap) guide.push(L.gCheap(esc(cheap.name), arDigits(usdFrom(cheap), ar)));
+  const cat = DEF[id].category;
+  const related = ids.filter(x => x !== id && DEF[x].category === cat && !isGeneral(x));
+  const catId = cat + '.general';
+  const qa = [[L.qAr(lbl), L.aAr(arNames)], [L.qFree(lbl), L.aFree(freeNames)], [L.qCheap(lbl), L.aCheap(cheap && cheap.name, cheap && arDigits(usdFrom(cheap), ar))]];
+  const row = t => { const f = freeOf(t, sub); const pr = usdFrom(t) ? (ar ? `${arDigits(usdFrom(t), true)} دولار` : `USD ${usdFrom(t)}`) : (t.price_from === 0 && f === 'yes' ? L.priceFree : L.unknownPrice); return `<tr><th scope="row">${esc(t.name)}</th><td class="ar-${arV(t)}">${L.arShort[arV(t)]}</td><td>${L.freeV[f] || L.freeV.unknown}</td><td><bdi>${esc(pr)}</bdi></td><td><bdi>${esc(arDigits(checkedOf(t), ar))}</bdi></td></tr>`; };
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'ItemList', name: L.h1(lbl), itemListElement: picks.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: t.url })) },
     { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -136,6 +176,8 @@ function taskPage(id, lang) {
 <h1>${esc(L.h1(lbl))}</h1>
 <p class="lede">${esc(L.lede)}</p>
 <p class="checked">${esc(L.checked(arDigits(DATE, ar)))}</p>
+<section class="glance"><h2>${L.sumH}</h2><p>${esc(L.sum(arDigits(all.length, ar), arDigits(cnt('yes'), ar), arDigits(cnt('partial'), ar), arDigits(freeNames.length, ar)))}</p>
+<h3>${L.guideH}</h3><ul>${guide.map(g => `<li>${g}</li>`).join('')}</ul></section>
 <section><h2>${L.picks}</h2>
 ${picks.map((t, i) => card(t, i + 1, lang, isGeneral(id) ? null : id)).join('\n')}
 </section>
@@ -143,9 +185,12 @@ ${picks.map((t, i) => card(t, i + 1, lang, isGeneral(id) ? null : id)).join('\n'
 <section><h2>${L.others}</h2>
 ${others.length ? `<ul class="others">${others.map(t => `<li><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.name)}</a> <span class="ar-${arV(t)}"><i aria-hidden="true"></i>${L.ar[arV(t)]}</span></li>`).join('')}</ul>` : `<p>${L.none}</p>`}
 </section>
+<section class="table"><h2>${L.tableH}</h2><div class="scroll"><table><thead><tr><th scope="col">${L.thTool}</th><th scope="col">${L.thAr}</th><th scope="col">${L.thFree}</th><th scope="col">${L.thPrice}</th><th scope="col">${L.thChecked}</th></tr></thead><tbody>${all.map(row).join('')}</tbody></table></div></section>
 <section class="faq"><h2>${L.faqH}</h2>
 ${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>
+<section class="related"><h2>${L.relH}</h2><ul>${!isGeneral(id) && ids.includes(catId) ? `<li><a href="${slug(catId)}.html">${esc(L.relAll(label(catId, ar)))}</a></li>` : ''}${related.map(x => `<li><a href="${slug(x)}.html">${esc(label(x, ar))}</a></li>`).join('')}</ul></section>
+<section class="how"><h2>${L.howH}</h2><p>${esc(L.how)} <a href="../../score-methodology.html">${ar ? 'منهجية التقييم' : 'Scoring method'}</a></p></section>
 </main>` + foot(lang);
   return { html, url, count: all.length };
 }
