@@ -176,6 +176,6 @@ for (const lang of ['en', 'ar']) {
 // Sitemap: keep existing entries, replace task entries.
 const smPath = path.join(root, 'sitemap.xml');
 const existing = (fs.readFileSync(smPath, 'utf8').match(/<loc>[^<]+<\/loc>/g) || []).map(x => x.slice(5, -6)).filter(u => !u.includes('/tasks/'));
-const sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + [...existing, ...urls].map(u => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n';
+const sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + [...existing, ...urls].map(u => `<url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('') + '</urlset>\n';
 fs.writeFileSync(smPath, sm);
 console.log(JSON.stringify({ tasks: ids.length, pages: urls.length, sitemap: existing.length + urls.length }));
