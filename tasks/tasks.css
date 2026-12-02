@@ -57,3 +57,15 @@ html[dir=rtl] .ar-partial i { background: linear-gradient(270deg, var(--gold) 50
 .foot { background: var(--green); color: rgba(251, 246, 236, .75); font-size: 13px; padding: 26px 0 34px; }
 .foot a { color: #F4DDA6; }
 @media (max-width: 600px) { .bar nav a:not(.lang):nth-child(2) { display: none; } .pick { padding: 16px; } }
+/* v3: glance, comparison table, related tasks */
+.glance, .how { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
+.glance h3 { font-size: 17px; margin: 12px 0 6px; color: var(--green); }
+.glance ul, .related ul { margin: 0; padding-inline-start: 20px; }
+.pick .note { font-size: 14px; color: var(--ink-2); }
+.table .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th, .table td { padding: 10px 12px; text-align: start; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table thead th { background: rgba(160, 122, 53, .08); color: var(--green); font-size: 14px; }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+.related ul { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; }
+.how p { margin: 0; color: var(--ink-2); font-size: 15px; }
