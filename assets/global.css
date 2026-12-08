@@ -181,3 +181,4 @@ body:not(.home-c) .site-footer .button{background:linear-gradient(180deg,#C9A159
 body:not(.home-c) .eyebrow{color:#80601F!important}
 body:not(.home-c) .brand{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;letter-spacing:-.3px;color:#493413!important;font-weight:700}
 body:not(.home-c) .brand b{color:#8A6424!important}
+.document .faq{margin:28px 0}.document .faq details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:#fff}.document .faq summary{cursor:pointer;font-weight:700;color:var(--ink)}.document .faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.document .faq p{margin:10px 0 0;color:var(--muted);line-height:1.8}
