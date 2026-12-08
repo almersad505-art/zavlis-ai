@@ -8,6 +8,8 @@ require(path.join(root, 'subtasks.js'));
 const M = require(path.join(root, 'smart-match.js'));
 const catalog = require(path.join(root, 'data/tools.json'));
 const BASE = 'https://almersad505-art.github.io/zavlis-ai/';
+const ORG_LD = { '@type': 'Organization', '@id': `${BASE}#organization`, name: 'Zavlis AI', url: BASE, logo: { '@type': 'ImageObject', url: `${BASE}assets/zavlis-logo-512.png`, width: 512, height: 512 }, email: 'zavlis.ai.team@gmail.com', description: 'دليل سعودي مستقل ومجاني يساعد على اختيار أدوات الذكاء الاصطناعي حسب المهمة، مع توضيح دعم اللغة العربية والقيود والمصادر الرسمية.' };
+const SITE_LD = { '@type': 'WebSite', '@id': `${BASE}#website`, name: 'Zavlis AI', url: BASE, inLanguage: ['ar', 'en'], publisher: { '@id': `${BASE}#organization` } };
 const DATE = new Date().toISOString().slice(0, 10);
 const DEF = M.subtaskDefinitions;
 const CAT_ORDER = ['writing', 'voice', 'video', 'image', 'design', 'presentations', 'marketing', 'translation', 'research', 'education', 'productivity', 'music', 'data', 'code', 'automation'];
@@ -166,6 +168,7 @@ function taskPage(id, lang) {
   const qa = [[L.qAr(lbl), L.aAr(arNames)], [L.qFree(lbl), L.aFree(freeNames)], [L.qCheap(lbl), L.aCheap(cheap && cheap.name, cheap && arDigits(usdFrom(cheap), ar))]];
   const row = t => { const f = freeOf(t, sub); const pr = usdFrom(t) ? (ar ? `${arDigits(usdFrom(t), true)} دولار` : `USD ${usdFrom(t)}`) : (t.price_from === 0 && f === 'yes' ? L.priceFree : L.unknownPrice); return `<tr><th scope="row">${esc(t.name)}</th><td class="ar-${arV(t)}">${L.arShort[arV(t)]}</td><td>${L.freeV[f] || L.freeV.unknown}</td><td><bdi>${esc(pr)}</bdi></td><td><bdi>${esc(arDigits(checkedOf(t), ar))}</bdi></td></tr>`; };
   const jsonld = { '@context': 'https://schema.org', '@graph': [
+    ORG_LD, SITE_LD,
     { '@type': 'ItemList', name: L.h1(lbl), itemListElement: picks.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: t.url })) },
     { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Zavlis AI', item: BASE }, { '@type': 'ListItem', position: 2, name: L.all, item: `${BASE}tasks/${lang}/index.html` }, { '@type': 'ListItem', position: 3, name: lbl, item: url }] }
@@ -199,7 +202,7 @@ function hub(lang, ids) {
   const L = T[lang], ar = lang === 'ar';
   const url = `${BASE}tasks/${lang}/index.html`, alt = `${BASE}tasks/${L.other}/index.html`;
   const byCat = {}; ids.forEach(id => (byCat[DEF[id].category] ||= []).push(id));
-  const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.hubH1, url };
+  const jsonld = { '@context': 'https://schema.org', '@graph': [ORG_LD, SITE_LD, { '@type': 'CollectionPage', name: L.hubH1, url, publisher: { '@id': `${BASE}#organization` } }] };
   const html = head(lang, L.hubTitle, L.hubP(ids.length), url, alt, jsonld) + top(lang, `../${L.other}/index.html`) + `
 <main class="wrap">
 <h1>${L.hubH1}</h1>
